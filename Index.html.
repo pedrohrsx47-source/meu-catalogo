@@ -1,1 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TCL 2027: catálogo de pacotes</title>
+<meta name="claude:search" content="Portal TCL 2027 com aba de catálogo de 14 pacotes de jogadores, DEF e MEI/ATA. A pessoa vê a embalagem, a classificação mínima e as posições. Visual azul-marinho e amarelo.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--navy:#1d2b57;--bg:#08090d;--am:#d8af4b;--titulo:#f0cb6e;color-scheme:dark;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:#fff;font:15px/1.6 Roboto,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:9}
+header{background:var(--navy);border-bottom:4px solid var(--am);padding:9px 13px}
+.topo,nav,main{max-width:1000px;margin:auto}
+.topo{display:flex;align-items:center;gap:11px}
+.topo img{width:44px;height:51px;border-radius:8px}
+.topo strong{display:block;color:var(--titulo);font-size:19px;line-height:1.3}
+.topo span{font-size:11px;letter-spacing:2px;color:#d5d9e6;text-transform:uppercase}
+nav{display:flex;overflow-x:auto;white-space:nowrap;margin-top:9px;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:#555d73 transparent}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;padding:6px 10px;border-radius:5px}
+nav a[aria-current]{background:var(--am);color:var(--bg)}
+main{padding:18px 13px}
+.destaque{background:radial-gradient(circle at 90% 10%,#27376a,transparent 55%),linear-gradient(120deg,#1d2a56,#19244a);border:1px solid #38467a;border-bottom:4px solid var(--am);border-radius:12px;padding:21px 22px}
+.sobre{color:var(--titulo);font-size:11px;font-weight:700;letter-spacing:3px}
+h1{color:var(--titulo);font-size:clamp(26px,6vw,42px);line-height:1.15;margin:10px 0 0}
+.botoes{display:flex;flex-wrap:wrap;gap:10px}
+.acao{background:var(--am);color:var(--bg);border:0;border-radius:6px;padding:10px 14px;font:700 15px Roboto,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h2{color:var(--titulo);font-size:20px;margin:28px 0 12px}
+h2.cat{scroll-margin-top:16px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.card{background:var(--navy);border:1px solid #38467a;border-bottom:4px solid var(--am);border-radius:12px;padding:14px 10px;color:#fff;font:inherit;cursor:pointer}
+.card h3{margin:0;font-size:15px}
+small{display:block;color:#c3c8d6}
+.pack{position:relative;aspect-ratio:5/8;container-type:inline-size;filter:drop-shadow(0 10px 12px #000a)}
+.card .pack{max-width:140px;margin:0 auto 12px}
+.pack>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.arte{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(115deg,#0000 24%,#ffffff24 32%,#0000 40%),linear-gradient(160deg,#08090d,color-mix(in srgb,var(--cor) 45%,#08090d) 48%,#08090d 92%);
+ clip-path:polygon(0 2%,10% 0,20% 2%,30% 0,40% 2%,50% 0,60% 2%,70% 0,80% 2%,90% 0,100% 2%,97% 50%,100% 98%,90% 100%,80% 98%,70% 100%,60% 98%,50% 100%,40% 98%,30% 100%,20% 98%,10% 100%,0 98%,3% 50%)}
+.arte::before,.arte::after{content:"";position:absolute;left:0;right:0;height:8%;background:repeating-linear-gradient(90deg,#000a 0 3px,#fff3 3px 4px,#0000 4px 7px)}
+.arte::before{top:0}.arte::after{bottom:0}
+.losango{position:absolute;width:68cqw;height:68cqw;border:1.5cqw solid var(--cor);transform:rotate(45deg)}
+.def .losango{transform:none;border:0;background:var(--cor);opacity:.4;clip-path:polygon(50% 0,100% 16%,92% 72%,50% 100%,8% 72%,0 16%)}
+.arte b,.arte span{position:relative;text-shadow:0 .8cqw 2cqw #000}
+.arte b{font:900 34cqw/.9 'Big Shoulders Display',Impact,sans-serif}
+.arte .pos{font:900 15cqw/1.1 'Big Shoulders Display',Impact,sans-serif}
+.arte .cat{font-weight:600;font-size:8cqw;margin-top:9cqw}
+dialog{background:var(--navy);color:#fff;border:1px solid #38467a;border-bottom:4px solid var(--am);border-radius:12px;width:min(92vw,400px);max-height:90dvh;padding:20px;text-align:center}
+dialog::backdrop{background:#08090de8}
+dialog .pack{width:min(62vw,250px,32vh);margin:0 auto}
+dialog h2{margin:12px 0 0}
+.vem{color:var(--titulo);border-top:1px solid #38467a;padding-top:12px;font-size:18px}
+dialog ul{list-style:none;padding:0;display:grid;gap:6px}
+dialog li{background:var(--bg);border-radius:6px;padding:7px}
+</style>
+</head>
+<body>
+<header><div class="topo"><img src="data:image/jpeg;base64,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" alt="Logo TCL 2027"><div><strong>TCL 2027</strong><span>Torneio Champs League</span></div></div><nav><a href="#inicio">Início</a><a href="#loja">Loja</a><a href="#classificacao">Classificação</a><a href="#partidas">Partidas</a><a href="#noticias">Notícias</a><a href="#estatisticas">Estatísticas</a><a href="#pacotes">Pacotes</a></nav></header>
+<main>
+<div id="v-inicio"><section class="destaque"><div class="sobre">3ª EDIÇÃO • WORLD SOCCER CHAMPS</div><h1>Torneio Champs League 2027</h1>
+<p>Bem-vindo ao portal oficial da TCL. Acompanhe a classificação, os confrontos, os resultados e as notícias da competição.</p>
+<div class="botoes"><a class="acao" href="#classificacao">Ver classificação</a><a class="acao" href="#partidas">Ver partidas</a></div></section></div>
+<div id="v-pacotes" hidden><section class="destaque"><div class="sobre">3ª EDIÇÃO • WORLD SOCCER CHAMPS</div><h1>CATÁLOGO DE PACOTES</h1>
+<p>Confira os pacotes especiais disponíveis e descubra quais posições podem aparecer em cada categoria.</p>
+<div class="botoes"><button class="acao" data-ir="0">Ver DEF</button><button class="acao" data-ir="1">Ver MEI/ATA</button></div></section><div id="catalogo"></div></div>
+<div id="v-outra" hidden><section class="destaque"><h1 id="outra"></h1><p>O conteúdo desta aba está no seu site original e não foi copiado para esta prévia.</p></section></div>
+</main>
+<dialog id="detalhe" aria-labelledby="nomeDet"></dialog>
+<script>
+/* ===== CATÁLOGO =====
+   Cada categoria gera um pacote por nota. Para mudar um pacote, edite o item em PACOTES.
+   imagem: "" usa a arte gerada; ou informe um arquivo ou "data:image/..." próprio de cada pacote */
+const POSICOES = { GOL:"Goleiro", ZAG:"Zagueiro", LD:"Lateral-direito", LE:"Lateral-esquerdo", MEI:"Meio-campista", ATA:"Atacante" };
+const CATEGORIAS = [
+  { nome:"DEF",     posicoes:["GOL","ZAG","LD","LE"] },
+  { nome:"MEI/ATA", posicoes:["MEI","ATA"] },
+];
+const NOTAS = [100,101,102,103,104,105,106];
+const CORES = ["#3d7bff","#22e0e0","#2dff9a","#ff3fd0","#ff3b5c","#a05cff","#ff7af6"];
 
+/* Descrição própria de cada pacote, na ordem das notas 100 a 106 */
+const DESCRICOES = {
+  "DEF": [
+    "A porta de entrada para montar uma defesa de elite.",
+    "Reforço para quem quer fechar os espaços lá atrás.",
+    "Defensores de alto nível, do gol às laterais.",
+    "Uma muralha rara para elencos exigentes.",
+    "Proteção de primeira linha para o seu time.",
+    "Seleção quase lendária de goleiros e defensores.",
+    "O topo da defesa: o pacote DEF mais exclusivo."],
+  "MEI/ATA": [
+    "O começo de um setor ofensivo de elite.",
+    "Mais criação e presença de área para o seu time.",
+    "Armadores e atacantes de alto nível.",
+    "Talento raro para decidir partidas.",
+    "Ataque de primeira linha, do passe ao gol.",
+    "Seleção quase lendária de meias e atacantes.",
+    "O topo do ataque: o pacote mais exclusivo da categoria."]
+};
+
+const PACOTES = CATEGORIAS.flatMap(c => NOTAS.map((n,i) => ({
+  nome:`${n}+ ${c.nome}`, categoria:c.nome, imagem:"", cor:CORES[i], descricao:DESCRICOES[c.nome][i],
+  requisitos:{ notaMin:n, posicoes:c.posicoes }
+})));
+
+function arte(p){
+  if(p.imagem) return `<div class="pack"><img src="${p.imagem}" alt="Pacote ${p.nome}"></div>`;
+  return `<div class="pack"><div class="arte ${p.categoria==="DEF"?"def":""}" style="--cor:${p.cor}" role="img" aria-label="Pacote ${p.nome}">
+    <i class="losango"></i><b>${p.requisitos.notaMin}+</b><span class="pos">${p.categoria}</span><span class="cat">Especial</span></div></div>`;
+}
+const det = document.getElementById("detalhe");
+function mostrar(p){
+  det.innerHTML = `${arte(p)}<h2 id="nomeDet">${p.nome}</h2><p>Classificação mínima: <strong>${p.requisitos.notaMin}</strong></p>
+    <h3 class="vem">O QUE PODE VIR</h3>
+    <ul>${p.requisitos.posicoes.map(x=>`<li><strong>${x}</strong> ${POSICOES[x]}</li>`).join("")}</ul>
+    <p>${p.descricao}</p>
+    <form method="dialog"><button class="acao">Voltar ao catálogo</button></form>`;
+  det.showModal();
+}
+CATEGORIAS.forEach(c=>{
+  const t=document.createElement("h2"); t.className="cat"; t.textContent="PACOTES "+c.nome;
+  const g=document.createElement("div"); g.className="grade";
+  PACOTES.filter(p=>p.categoria===c.nome).forEach(p=>{
+    const b=document.createElement("button"); b.className="card";
+    b.innerHTML=arte(p)+`<h3>${p.nome}</h3><small>Mínimo ${p.requisitos.notaMin}</small>`;
+    b.onclick=()=>mostrar(p); g.append(b);
+  });
+  document.getElementById("catalogo").append(t,g);
+});
+document.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>document.querySelectorAll("h2.cat")[b.dataset.ir].scrollIntoView({behavior:"smooth"}));
+const links=[...document.querySelectorAll("nav a")];
+function rota(){
+  const a=links.find(l=>l.hash===location.hash)||links[0], id=a.hash.slice(1);
+  links.forEach(l=>l===a?l.setAttribute("aria-current","page"):l.removeAttribute("aria-current"));
+  const v=id==="inicio"||id==="pacotes"?id:"outra";
+  ["inicio","pacotes","outra"].forEach(x=>document.getElementById("v-"+x).hidden=x!==v);
+  document.getElementById("outra").textContent=a.textContent;
+  a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-20;
+  scrollTo(0,0);
+}
+addEventListener("hashchange",rota); rota();
+</script>
+</body>
+</html>
